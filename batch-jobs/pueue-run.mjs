@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 import { spawn, spawnSync } from 'node:child_process';
 
+const EXIT_DAEMON_DISCONNECTED = 75; // EX_TEMPFAIL
+
+const PERMISSION_ERR_RE = /permission denied|operation not permitted|access denied|os error 13\b|os error 1\b/i;
+const DAEMON_DOWN_RE = /connection refused|no such file or directory|failed to initialize stream|os error 111\b|os error 2\b/i;
+const DAEMON_DISCONNECT_RE = /broken pipe|connection refused|connection reset|unexpected eof|failed to initialize|os error 32\b|os error 111\b|os error 104\b/i;
+
 function usage() {
   console.error(
     'Usage: pueue-run.mjs [--group <name>] [--label <text>] [--cwd <dir>] [--async] -- <command> [args...]'
@@ -69,13 +75,32 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function ensureDaemon() {
-  const check = spawnSync('pueue', ['status'], { stdio: 'ignore' });
-  if (check.error) {
-    console.error(`[pueue-run] pueue not found on PATH: ${check.error.message}`);
+function checkDaemonStatus() {
+  const res = spawnSync('pueue', ['status'], { encoding: 'utf8' });
+  if (res.error) {
+    console.error(`[pueue-run] pueue not found on PATH: ${res.error.message}`);
     process.exit(127);
   }
+  return { status: res.status ?? 1, stderr: (res.stderr || '').trim() };
+}
+
+async function ensureDaemon() {
+  const check = checkDaemonStatus();
   if (check.status === 0) return;
+
+  if (PERMISSION_ERR_RE.test(check.stderr)) {
+    console.error(
+      `[pueue-run] permission denied accessing pueue daemon socket (not starting pueued):\n${check.stderr}`
+    );
+    process.exit(1);
+  }
+
+  if (!DAEMON_DOWN_RE.test(check.stderr)) {
+    console.error(
+      `[pueue-run] pueue status failed (exit ${check.status}):\n${check.stderr || '(no stderr)'}`
+    );
+    process.exit(check.status || 1);
+  }
 
   const daemon = spawn('pueued', ['-d'], { stdio: 'ignore', detached: true });
   daemon.on('error', (err) => {
@@ -83,33 +108,62 @@ async function ensureDaemon() {
     process.exit(1);
   });
   daemon.unref();
+
+  let lastStderr = '';
   for (let attempt = 0; attempt < 25; attempt += 1) {
     await sleep(200);
-    const retry = spawnSync('pueue', ['status'], { stdio: 'ignore' });
+    const retry = checkDaemonStatus();
     if (retry.status === 0) return;
+    lastStderr = retry.stderr;
+    if (PERMISSION_ERR_RE.test(lastStderr)) {
+      console.error(
+        `[pueue-run] permission denied accessing pueue daemon socket:\n${lastStderr}`
+      );
+      process.exit(1);
+    }
   }
-  console.error('[pueue-run] timed out waiting for pueued to become ready');
+  console.error(
+    `[pueue-run] timed out waiting for pueued to become ready${lastStderr ? `:\n${lastStderr}` : ''}`
+  );
   process.exit(1);
 }
 
-function extractExitCode(taskId) {
+function inspectTaskResult(taskId) {
   const res = spawnSync('pueue', ['status', '--json'], { encoding: 'utf8' });
-  if (res.status !== 0 || !res.stdout) return 1;
+  const stderr = (res.stderr || '').trim();
+  if (res.status !== 0 || !res.stdout) {
+    if (PERMISSION_ERR_RE.test(stderr)) {
+      return { ok: false, kind: 'permission', detail: stderr };
+    }
+    if (DAEMON_DISCONNECT_RE.test(stderr) || DAEMON_DOWN_RE.test(stderr)) {
+      return { ok: false, kind: 'daemon_disconnected', detail: stderr };
+    }
+    return { ok: false, kind: 'status_failed', detail: stderr || `exit ${res.status ?? 1}` };
+  }
   try {
     const data = JSON.parse(res.stdout);
     const task = data?.tasks?.[String(taskId)];
-    const done = task?.status?.Done;
-    if (!done) return 1;
-    const result = done.result ?? done;
-    if (result === 'Success') return 0;
-    if (typeof result === 'object' && result !== null) {
-      if (typeof result.Failed === 'number') return result.Failed;
-      if ('Killed' in result) return 137;
+    if (!task) {
+      return { ok: false, kind: 'not_found', detail: `task ${taskId} not found in pueue status` };
     }
-    if (result === 'Killed') return 137;
-    return 1;
-  } catch {
-    return 1;
+    const done = task?.status?.Done;
+    if (!done) {
+      return { ok: false, kind: 'not_done', detail: `task ${taskId} is not Done` };
+    }
+    const result = done.result ?? done;
+    if (result === 'Success') return { ok: true, code: 0 };
+    if (typeof result === 'object' && result !== null) {
+      if (typeof result.Failed === 'number') return { ok: true, code: result.Failed };
+      if ('Killed' in result) return { ok: true, code: 137 };
+    }
+    if (result === 'Killed') return { ok: true, code: 137 };
+    return { ok: true, code: 1 };
+  } catch (err) {
+    return {
+      ok: false,
+      kind: 'parse_error',
+      detail: err instanceof Error ? err.message : String(err),
+    };
   }
 }
 
@@ -149,7 +203,13 @@ async function main() {
   console.error(`[pueue-run] queued task ${taskId}${opts.label ? ` (${opts.label})` : ''}`);
 
   let cleanedUp = false;
-  const waitChild = spawn('pueue', ['wait', taskId], { stdio: ['ignore', 'ignore', 'inherit'] });
+  let waitStderr = '';
+  const waitChild = spawn('pueue', ['wait', taskId], { stdio: ['ignore', 'ignore', 'pipe'] });
+  waitChild.stderr.on('data', (chunk) => {
+    const text = chunk.toString('utf8');
+    waitStderr += text;
+    process.stderr.write(text);
+  });
 
   const abort = (signal, code) => {
     if (cleanedUp) return;
@@ -169,12 +229,30 @@ async function main() {
   });
 
   if (cleanedUp) return;
+
+  const taskResult = inspectTaskResult(taskId);
+  if (!taskResult.ok) {
+    if (
+      taskResult.kind === 'daemon_disconnected' ||
+      (waitExit !== 0 && DAEMON_DISCONNECT_RE.test(waitStderr))
+    ) {
+      console.error(
+        `[pueue-run] lost connection to pueued while waiting for task ${taskId} (daemon communication failure, not necessarily a command failure); inspect with 'pueue status' and 'pueue log ${taskId}' once pueued is reachable`
+      );
+      process.exit(EXIT_DAEMON_DISCONNECTED);
+    }
+    console.error(
+      `[pueue-run] could not read final status for task ${taskId} (${taskResult.kind}): ${taskResult.detail}`
+    );
+    process.exit(1);
+  }
+
   if (waitExit !== 0) {
-    console.error(`[pueue-run] pueue wait exited with ${waitExit}`);
+    console.error(`[pueue-run] pueue wait exited with ${waitExit} for task ${taskId}`);
   }
 
   spawnSync('pueue', ['log', taskId], { stdio: 'inherit' });
-  process.exit(extractExitCode(taskId));
+  process.exit(taskResult.code);
 }
 
 main().catch((err) => {
