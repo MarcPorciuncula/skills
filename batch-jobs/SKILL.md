@@ -1,49 +1,45 @@
 ---
 name: batch-jobs
 description: >
-  Queue heavy non-interactive batch commands (compilation, test suites, code
-  generation, bundlers, database migrations, container builds) through pueue so
-  concurrent agents share host CPU and memory cleanly. TRIGGER before running,
-  inspecting, waiting on, or cancelling resource-intensive batch commands on a
-  host shared with other agents. SKIP long-lived dev servers or watchers (use
-  `dev-servers` if available) and fast lightweight commands.
+  Operate pueue and pueue-run.mjs to queue, inspect, wait on, or cancel
+  non-interactive batch commands on a shared host. TRIGGER when queuing a batch
+  command per user-level policy, or when inspecting, waiting on, reading logs
+  from, or cancelling pueue tasks. SKIP long-lived dev servers or watchers (use
+  `dev-servers` if available) and commands that do not need queuing.
 ---
 
 # Batch Jobs
 
-Use `pueue` as the shared queue for heavy non-interactive batch jobs so concurrent agents serialize resource-intensive work instead of starving the host.
+Use `pueue` to run non-interactive batch commands through the host's configured queues. Follow user-level guidance for which commands to queue and which group to target; this skill covers operating the queue safely.
 
-## When to queue vs run directly
+## Queue rules and conventions
 
-| Workload | Action |
-|---|---|
-| Compilation, type-checking, linters on large packages, test suites, code generation, bundlers, database migrations, container builds | Queue through `pueue` |
-| Long-lived dev servers, file watchers, tunnels | Use `dev-servers` (if available) or `tmux` directly |
-| Fast lightweight commands (`git`, `rg`, `ls`, `cat`, single-file formatting, status checks) | Run directly without queueing |
-| Commands already running inside a queued `pueue` task (`PUEUE_WORKER_ID` or `PUEUE_RUN_HELD` set) | Run directly to avoid deadlocking on a 1-slot queue |
-
-## Queue setup and conventions
-
-- Check that `pueue` is available before queueing. When `pueue` is not installed, fall back to running the command directly with reduced concurrency flags if needed.
-- Start the daemon with `pueued -d` when `pueue status` reports that the daemon is not running, and keep the `default` group at `1` parallel slot (`pueue parallel 1`) unless the host has clear headroom for more.
+- Check that `pueue` is available before queuing. When `pueue` is not installed, run the command directly.
+- Start the daemon with `pueued -d` when `pueue status` reports that the daemon is not running.
+- Inspect configured groups and slot limits with `pueue group` when selecting a target group. Do not change `pueue parallel` limits or remove groups unless the user asks; concurrency limits are host configuration.
 - Label every queued task with `<repo>-<worktree-or-branch>-<purpose>` (for example, `backend-toolplans-test`) so other agents can identify ownership in `pueue status`.
-- Use `<skill-dir>/pueue-run.mjs` for synchronous runs: it auto-starts `pueued`, quotes arguments safely, waits for completion, prints task logs, exits with the underlying command's exit code, and kills the queued task if the caller receives `SIGINT` or `SIGTERM`.
-- Use `--async` (or raw `pueue add -p`) when you can perform other non-conflicting work while the job runs, then check progress with `pueue status`, `pueue wait <id>`, or `pueue log <id>`.
+- Use `<skill-dir>/pueue-run.mjs` for synchronous runs: it auto-starts `pueued`, quotes arguments safely, skips re-queuing on nested invocations (`PUEUE_RUN_HELD` or `PUEUE_WORKER_ID`), waits for completion, prints task logs, exits with the command's exit code, and kills the queued task on `SIGINT` or `SIGTERM`.
+- Use `--async` (or raw `pueue add -p`) when you can perform non-conflicting work while the job runs, then check progress with `pueue status`, `pueue wait <id>`, or `pueue log <id>`.
+- When already executing inside a queued `pueue` task (`PUEUE_WORKER_ID` or `PUEUE_RUN_HELD` set), run commands directly instead of re-queuing to avoid deadlocking a bounded queue.
 - Do not kill another agent's running or queued task without asking the user, unless the task is stale and no active session depends on it.
 
 ## Commands
 
 ```bash
+# Inspect configured groups, limits, and active queue
+pueue group
+pueue status
+
 # Synchronous run (recommended when waiting for the result)
 <skill-dir>/pueue-run.mjs --label backend-toolplans-vet -- go vet ./pkg/...
+<skill-dir>/pueue-run.mjs --group heavy --label backend-toolplans-gen -- task gen:ent
 
 # Asynchronous run (enqueue and continue other work)
 task_id=$(<skill-dir>/pueue-run.mjs --async --label backend-toolplans-gen -- task gen:ent)
 # Or directly with pueue:
-task_id=$(pueue add -p -l backend-toolplans-gen -- task gen:ent)
+task_id=$(pueue add -p -g default -l backend-toolplans-gen -- task gen:ent)
 
-# Inspect queue, wait, and read logs
-pueue status
+# Wait and inspect logs
 pueue wait "$task_id"
 pueue log "$task_id"
 pueue follow "$task_id"
