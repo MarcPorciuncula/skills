@@ -77,11 +77,12 @@ async function ensureDaemon() {
   }
   if (check.status === 0) return;
 
-  const daemon = spawnSync('pueued', ['-d'], { stdio: 'pipe', encoding: 'utf8' });
-  if (daemon.error) {
-    console.error(`[pueue-run] failed to start pueued: ${daemon.error.message}`);
+  const daemon = spawn('pueued', ['-d'], { stdio: 'ignore', detached: true });
+  daemon.on('error', (err) => {
+    console.error(`[pueue-run] failed to start pueued: ${err.message}`);
     process.exit(1);
-  }
+  });
+  daemon.unref();
   for (let attempt = 0; attempt < 25; attempt += 1) {
     await sleep(200);
     const retry = spawnSync('pueue', ['status'], { stdio: 'ignore' });
