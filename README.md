@@ -8,6 +8,7 @@ Personal collection of reusable agent skills and user-level guidance for portabl
 |-------|-------------|
 | **address-review** | Analyze and address PR review comments |
 | **babysit-pr** | Watch a PR over time: address bot review comments and rebase when stale |
+| **batch-jobs** | Queue heavy non-interactive batch commands through pueue so concurrent agents share host resources cleanly |
 | **clean-workspaces** | Clean up worktrees for merged branches |
 | **coordinate-implementation** | Retain architecture and domain decisions while delegating implementation to a subagent |
 | **dev-servers** | Manage long-lived local development servers in named tmux sessions with ownership metadata and logs |

@@ -12,5 +12,6 @@ Each entry below names a chunk `id` and summarises what it contains. The note af
 - **committing-and-pushing**: For direct repository mutations, declare the branch plan and commit and push by default. Applies to Git-based development workflows.
 - **pr-workflow**: Per-repo PR creation modes (`ask`, `draft`, `auto-ready`) without altering existing readiness state. Applies when the user opens PRs from the agent.
 - **dev-servers**: Load the `dev-servers` skill before starting, inspecting, or stopping long-lived development servers in tmux. Applies when the `dev-servers` skill is installed.
+- **batch-jobs**: Load the `batch-jobs` skill before running heavy non-interactive batch commands in `pueue` on a shared host. Applies when the `batch-jobs` skill is installed.
 - **task-tracking-dex**: `dex` CLI conventions. Opt-in: only apply for users who have said they use dex; skip otherwise.
 - **running-tests**: Match local verification type and scope to the change; rely on CI for full coverage when guaranteed; load `inspect-depot-ci` before investigating Depot failures. Skip if local full-suite validation is required.
