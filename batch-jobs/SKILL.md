@@ -16,7 +16,7 @@ Use `pueue` to run non-interactive batch commands through the host's configured 
 
 - Check that `pueue` is available before queuing. When `pueue` is not installed, run the command directly.
 - Start the daemon with `pueued -d` when `pueue status` reports that the daemon is not running.
-- Inspect configured groups and slot limits with `pueue group` when selecting a target group. Do not change `pueue parallel` limits or remove groups unless the user asks; concurrency limits are host configuration.
+- Inspect configured groups and slot limits with `pueue group` when selecting a target group. Do not change `pueue parallel` limits or remove groups unless the user asks; concurrency limits are host configuration. When the user explicitly asks to configure or change `pueue` groups, concurrency limits, daemon settings, or queue routing policy, read [references/configuring-queues.md](references/configuring-queues.md).
 - Label every queued task with `<repo>-<worktree-or-branch>-<purpose>` (for example, `backend-toolplans-test`) so other agents can identify ownership in `pueue status`.
 - Use `<skill-dir>/pueue-run.mjs` for synchronous runs: it auto-starts `pueued`, quotes arguments safely, skips re-queuing on nested invocations (`PUEUE_RUN_HELD` or `PUEUE_WORKER_ID`), waits for completion, prints task logs, exits with the command's exit code, and kills the queued task on `SIGINT` or `SIGTERM`.
 - Use `--async` (or raw `pueue add -p`) when you can perform non-conflicting work while the job runs, then check progress with `pueue status`, `pueue wait <id>`, or `pueue log <id>`.
