@@ -27,8 +27,8 @@ If a document's primary job is exhaustive contract lookup (API reference, CLI fl
 Before writing or restructuring a page, settle these decisions so every paragraph earns its place:
 
 - **Start from the reader's question and capability payoff:** Open with what the reader can accomplish and why it fits their stack or workflow. Present architectural simplicity, storage mechanics, or implementation details as a payoff after the reader already wants the capability.
-- **Distill Core Truths:** Identify the 2 to 5 domain-general insights, capabilities, or mental models the reader should leave with. State them as ideas to convey rather than pre-baked sentences, and keep them independent of any worked example's characters or nouns.
-- **Declare explicit Deferrals:** Name the true, useful details that belong elsewhere (local setup edge cases, runtime version matrices, security hardening, exhaustive configuration flags, or deep internals) and plan where to link them. Treating deferrals as deliberate scope boundaries keeps the page readable without sacrificing honesty.
+- **Distill core takeaways:** Identify the 2 to 5 domain-general insights, capabilities, or mental models the reader should walk away understanding. State them as ideas to communicate rather than pre-baked sentences, and keep them independent of any worked example's characters or nouns.
+- **Declare explicit deferrals:** Name the true details and constraints that belong off the page (local setup edge cases, runtime version matrices, security hardening, exhaustive configuration flags, or deep internals) and plan where to link them. Let these unspoken constraints shape your framing and word choices so you never overpromise or contradict them, without surfacing them as inline disclaimers.
 
 Match altitude, depth, and tempo to the surface:
 
@@ -61,7 +61,7 @@ Write as a capable engineer speaking to a peer: concrete, calm, and direct, with
 
 Long revision loops degrade prose when each round of feedback becomes another negative rule patched onto earlier wording.
 
-- **Rewrite fresh once feedback stacks up:** After two or more rounds of tonal or structural feedback, or whenever moving material into a new section shape, extract the surviving Core Truths and verified facts and draft the affected section fresh in one voice. Do not paste old bullets into new headings or carve phrases out of stiff sentences and leave rhythmic holes behind.
+- **Rewrite fresh once feedback stacks up:** After two or more rounds of tonal or structural feedback, or whenever moving material into a new section shape, extract the surviving core takeaways and verified facts and draft the affected section fresh in one voice. Do not paste old bullets into new headings or carve phrases out of stiff sentences and leave rhythmic holes behind.
 - **Respond to the underlying signal:** When a reader flags stiffness, hedging, or clunkiness, recalibrate the section's altitude, deferral boundary, or rhythm rather than bolting on a localized workaround.
 
 ## Separate drafting from verification
