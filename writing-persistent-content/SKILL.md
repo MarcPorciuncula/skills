@@ -30,9 +30,11 @@ artifact workflow.
 ## Ownership
 
 This skill owns audience assumptions, register, context independence, and the
-publication standard. Artifact-specific guidance owns required content,
-evidence, structure, and workflow. If applicable artifact-specific guidance is
-available, use it with this skill.
+publication standard unless a dedicated editorial skill (such as
+`writing-product-docs`, if available) explicitly owns register for that surface.
+Artifact-specific guidance owns required content, evidence, structure, and
+workflow. If applicable artifact-specific guidance is available, use it with
+this skill.
 
 Follow explicit user direction and project, product, language, or platform
 style before this general guidance.
@@ -102,12 +104,15 @@ Read the profile before drafting or revising the artifact:
 Read both external profiles only when one artifact must serve both audiences
 and cannot be split.
 
-For internal technical, external technical, procedural, instructional,
-support, policy, or safety content, also read the [STE-inspired language
+For internal technical, reference, procedural, support, policy, or safety
+content, also read the [STE-inspired language
 reference](references/ste-inspired-language.md). Apply it as a readability
-profile, not as a claim of ASD-STE100 compliance. Let the primary brand or
-editorial authority own prose whose purpose is expressive rather than
-instructional.
+profile, not as a claim of ASD-STE100 compliance. Skip
+`references/ste-inspired-language.md` when `writing-product-docs` (if
+available) or a repository-specific editorial authority owns the artifact; if
+`writing-product-docs` is unavailable for a README, guide, tutorial, or landing
+page, apply the external technical profile without forcing single-clause STE
+cadence on narrative prose.
 
 ## Compose with artifact guidance
 
@@ -117,7 +122,8 @@ instructional.
 | Specification or design document | Internal technical unless intended for publication | `writing-specs`, if available |
 | Code comment | Internal technical unless rendered or exported publicly | Repository and language conventions |
 | Proto or schema comment | The audience of the generated description | Proto, schema, and API conventions |
-| Public developer documentation | External technical | Product and documentation conventions |
+| README, guide, tutorial, landing page, or release announcement | Editorial / product-facing | `writing-product-docs`, if available (owns register and supersedes STE) |
+| API, CLI, config, or contract reference | External technical | Product and reference conventions |
 | Interface or product copy | External nontechnical | Product, design-system, brand, and legal conventions |
 
 ## Review the artifact
