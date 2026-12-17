@@ -1,0 +1,93 @@
+{
+  "daemon": {
+    "agentProfiles": [
+      {
+        "id": "agent_profile_neon_high_01",
+        "name": "Gemini 4 Neon (High)",
+        "provider": "antigravity",
+        "model": "gemini-4-neon",
+        "modeId": "full-access",
+        "thinkingOptionId": "high",
+        "notes": "Deep discovery, architecture, complex investigation, and planning model."
+      },
+      {
+        "id": "agent_profile_neon_medium_01",
+        "name": "Gemini 4 Neon (Medium)",
+        "provider": "antigravity",
+        "model": "gemini-4-neon",
+        "modeId": "full-access",
+        "thinkingOptionId": "medium",
+        "notes": "Default conversation, discovery, and coordination model. Balanced depth without over-investigating routine tasks."
+      },
+      {
+        "id": "agent_profile_hydrogen_medium_01",
+        "name": "Gemini 4 Hydrogen (Medium)",
+        "provider": "antigravity",
+        "model": "gemini-4-hydrogen",
+        "modeId": "full-access",
+        "thinkingOptionId": "medium",
+        "notes": "Fast, lightweight Antigravity model for quick interactive lookups and simple tasks."
+      },
+      {
+        "id": "agent_profile_terra_high_01",
+        "name": "Codex GPT-6.1 Terra (High)",
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "modeId": "auto-review",
+        "thinkingOptionId": "high",
+        "notes": "Default bounded-implementation executor. Fast, cost-efficient, and strong at following explicit specs, UI/visual tasks, and terminal workflows. Use for:\n- Bounded, already-investigated code implementation where files, contracts, and acceptance checks are known\n- Mechanical refactors, targeted tests, and single-module changes\n- Escalate to GPT-6.2 Sol if it fails verification twice on the same root cause or hits unexpected cross-module complexity"
+      },
+      {
+        "id": "agent_profile_terra_medium_01",
+        "name": "Codex GPT-6.1 Terra (Medium)",
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "modeId": "auto-review",
+        "thinkingOptionId": "medium",
+        "notes": "Fastest, lowest-overhead Codex agent for non-coding and connector tasks. Use for:\n- Delegating basic waiting/watching/polling to save context and tokens\n- Accessing Codex-only connectors (Slack, Google Drive, or other unavailable systems)\n- High-volume text/log/document processing and simple scripts"
+      },
+      {
+        "id": "agent_profile_sol62_medium_01",
+        "name": "Codex GPT-6.2 Sol (Medium)",
+        "provider": "codex",
+        "model": "gpt-6.2-sol",
+        "modeId": "auto-review",
+        "thinkingOptionId": "medium",
+        "options": {
+          "service_tier": "default"
+        },
+        "notes": "High-reasoning coding and review workhorse for delegated code/PR reviews, complex or ambiguous implementation, cross-cutting refactors, and Terra escalations. Stop recon early before delegating here: communicate design intent, scope boundaries, stability tier, constraints, key entry points, and acceptance criteria—do not micromanage steps or restrict file scope."
+      },
+      {
+        "id": "agent_profile_sol62_high_01",
+        "name": "Codex GPT-6.2 Sol (High)",
+        "provider": "codex",
+        "model": "gpt-6.2-sol",
+        "modeId": "auto-review",
+        "thinkingOptionId": "high",
+        "options": {
+          "service_tier": "default"
+        },
+        "notes": "Deep-reasoning tier for high-risk/deep code reviews, hard debugging, subtle concurrency/state/type bugs, complex migrations, or escalations that exceed Sol Medium. Focus on problem statement, scope/stability invariants, and verification criteria—do not over-specify implementation steps."
+      },
+      {
+        "id": "agent_profile_sol61_medium_01",
+        "name": "Codex GPT-6.1 Sol (Medium)",
+        "provider": "codex",
+        "model": "gpt-6.1-sol",
+        "modeId": "auto-review",
+        "thinkingOptionId": "medium",
+        "notes": "Fallback high-reasoning coding workhorse when GPT-6.2 Sol refuses or is unavailable. Focus on design intent, constraints, and key filepaths/types rather than prescribing exact steps."
+      },
+      {
+        "id": "agent_profile_astra_medium_01",
+        "name": "Codex GPT-6.3 Astra (Medium)",
+        "provider": "codex",
+        "model": "gpt-6.3-astra",
+        "modeId": "auto-review",
+        "thinkingOptionId": "medium",
+        "notes": "Expensive flagship reasoning agent for the hardest technical problems and one-shot completeness. Use only when explicitly requested. Do not over-specify or micromanage—if you already have strict step-by-step instructions upfront, use Terra instead."
+      }
+    ]
+  }
+}
