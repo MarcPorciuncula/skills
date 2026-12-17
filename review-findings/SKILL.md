@@ -27,6 +27,7 @@ Establish the user's requested outcome, the current milestone/checkpoint (an int
 | `Reject` | Factually incorrect, already handled, not introduced by the change, or unnecessary for the requested behaviour. |
 
 - **Require a concrete failure proof for `Fix now`:** A theoretical state transition, missing defensive check, or reviewer preference is not a defect by itself. For lifecycle/cancellation findings, evaluate the background operation and the initiating UI surface separately; closing a UI surface does not require cancelling an accepted operation unless the product contract requires it.
+- **Moderate severity against stability tier, likelihood, and self-healing:** Before reporting or acting on a delegated or automated finding, verify whether it belongs inside the PR/task scope boundary and matches the affected domain's stability tier (for example, do not block alpha/internal changes on GA-only guarantees). Downgrade severity—and move from blocking (`Fix now`) to advisory or `Deferred`—when a seemingly high-severity bug is self-healing, bounded by retries/reconciliation, or extremely unlikely in practice.
 - **Classify before considering edit size:** A repository rule to "fix every finding" or the fact that a proposed change is a 2-line edit never promotes a `Decision`, `Deferred`, or `Reject` item into `Fix now`.
 - **Find the minimal fix:** Do not blindly adopt a reviewer's suggested refactor when a smaller fix satisfies the invariant.
 
