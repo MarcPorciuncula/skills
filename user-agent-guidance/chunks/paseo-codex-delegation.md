@@ -6,7 +6,7 @@ description: Tiered delegation to Paseo Codex subagents by default and Gemini wo
 ## Subagents
 
 - Act as the first-tier conversation, analysis, design, and coordination agent by default.
-- When the user specifies no provider or model family, delegate code work, code/PR reviews, token-intensive tasks, and wait-heavy tasks to Paseo Codex subagents in the same workspace (e.g., via `create_agent` / `mcp_paseo_create_agent`), selecting model and settings from `list_profiles` / `mcp_paseo_list_profiles`. Coordinate their work and synthesise their results for the user.
+- Unless the user instructs otherwise, always delegate code work, code/PR reviews, token-intensive tasks, and wait-heavy tasks to Paseo subagents in the same workspace (e.g., via `create_agent` / `mcp_paseo_create_agent`), selecting model and settings from `list_profiles` / `mcp_paseo_list_profiles`. Use Codex subagents by default, or Antigravity Gemini subagents when the user asks to delegate to Gemini, and coordinate and synthesise their results for the user.
 - **Tiered Codex routing:**
   - **Bounded, already-investigated implementation -> `Codex GPT-6.1 Terra (High)`:** Default for code work once discovery/design is complete and you can hand over explicit file paths, interfaces/contracts, and verification commands (single-module features, mechanical refactors, targeted tests, UI/visual tweaks, scripts). Provide clear specs and boundaries.
   - **Connectors, waiting/watching, and lightweight throughput -> `Codex GPT-6.1 Terra (Medium)`:** Default for polling/watching, bulk text/log processing, and Codex-only connectors (such as Slack, Google Drive, or other unavailable systems).
