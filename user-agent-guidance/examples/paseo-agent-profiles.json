@@ -8,7 +8,7 @@
         "model": "gemini-4-neon",
         "modeId": "full-access",
         "thinkingOptionId": "high",
-        "notes": "Deep discovery, architecture, complex investigation, and planning model."
+        "notes": "Use for deep discovery, architecture, complex investigation, and planning. When delegating to Gemini, use for deep or high-risk reviews, hard debugging, subtle concurrency/state/type bugs, and complex migrations."
       },
       {
         "id": "agent_profile_neon_medium_01",
@@ -17,16 +17,25 @@
         "model": "gemini-4-neon",
         "modeId": "full-access",
         "thinkingOptionId": "medium",
-        "notes": "Default conversation, discovery, and coordination model. Balanced depth without over-investigating routine tasks."
+        "notes": "Use for conversation, discovery, and coordination. When delegating to Gemini, use as the Sol-equivalent workhorse for code/PR reviews, complex, ambiguous, or cross-cutting implementation, and Helium escalations."
       },
       {
-        "id": "agent_profile_hydrogen_medium_01",
-        "name": "Gemini 4 Hydrogen (Medium)",
+        "id": "agent_profile_helium_high_01",
+        "name": "Gemini Helium (High)",
         "provider": "antigravity",
-        "model": "gemini-4-hydrogen",
+        "model": "gemini-helium",
+        "modeId": "full-access",
+        "thinkingOptionId": "high",
+        "notes": "Default bounded-implementation workhorse when delegating to Gemini instead of Codex. Use for bounded, already-investigated implementation, mechanical refactors, targeted tests, single-module changes, and UI/visual tweaks. Escalate to Gemini 4 Neon after failing verification twice on the same root cause or encountering unexpected cross-module coupling."
+      },
+      {
+        "id": "agent_profile_helium_medium_01",
+        "name": "Gemini Helium (Medium)",
+        "provider": "antigravity",
+        "model": "gemini-helium",
         "modeId": "full-access",
         "thinkingOptionId": "medium",
-        "notes": "Fast, lightweight Antigravity model for quick interactive lookups and simple tasks."
+        "notes": "Use as a fast, lightweight workhorse when delegating to Gemini instead of Codex for quick interactive lookups, simple edits, waiting/watching, and lightweight throughput."
       },
       {
         "id": "agent_profile_terra_high_01",
