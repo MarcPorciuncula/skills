@@ -1,12 +1,12 @@
 ---
 id: paseo-codex-delegation
-description: Tiered delegation to Paseo Codex subagents by default and Gemini workhorse routing when requested.
+description: Tiered delegation to Paseo Codex subagents by default, with optional Gemini and Pi Token Pass routing when requested.
 ---
 
 ## Subagents
 
 - Act as the first-tier conversation, analysis, design, and coordination agent by default.
-- Unless the user instructs otherwise, always delegate code work, code/PR reviews, token-intensive tasks, and wait-heavy tasks to Paseo subagents in the same workspace (e.g., via `create_agent` / `mcp_paseo_create_agent`), selecting model and settings from `list_profiles` / `mcp_paseo_list_profiles`. Use Codex subagents by default, or Antigravity Gemini subagents when the user asks to delegate to Gemini, and coordinate and synthesise their results for the user.
+- Unless the user instructs otherwise, always delegate code work, code/PR reviews, token-intensive tasks, and wait-heavy tasks to Paseo subagents in the same workspace (e.g., via `create_agent` / `mcp_paseo_create_agent`), selecting model and settings from `list_profiles` / `mcp_paseo_list_profiles`. Use Codex subagents by default, Antigravity Gemini subagents when the user asks to delegate to Gemini, or Pi Token Pass subagents when the user asks to delegate to Pi or Token Pass (and those optional profiles are configured), and coordinate and synthesise their results for the user.
 - **Tiered Codex routing:**
   - **Bounded, already-investigated implementation -> `Codex GPT-6.1 Terra (High)`:** Default for code work once discovery/design is complete and you can hand over explicit file paths, interfaces/contracts, and verification commands (single-module features, mechanical refactors, targeted tests, UI/visual tweaks, scripts). Provide clear specs and boundaries.
   - **Connectors, waiting/watching, and lightweight throughput -> `Codex GPT-6.1 Terra (Medium)`:** Default for polling/watching, bulk text/log processing, and Codex-only connectors (such as Slack, Google Drive, or other unavailable systems).
@@ -21,6 +21,12 @@ description: Tiered delegation to Paseo Codex subagents by default and Gemini wo
   - **Code/PR reviews -> `Gemini 4 Neon (Medium)` (or `Gemini 4 Neon (High)` for deep/high-risk reviews):** Pass scope boundaries and stability-tier context, then moderate findings per `Review Findings`.
   - **Complex, ambiguous, or cross-cutting implementation -> `Gemini 4 Neon (Medium)` (or `Gemini 4 Neon (High)` for hard debugging/migrations):** Stop recon early and pass intent, constraints, key entry points, and acceptance criteria.
   - **Escalation (Helium -> Neon):** Escalate to `Gemini 4 Neon (Medium)` (or `High` for stubborn root causes) if Helium fails the same verification twice without narrowing the root cause, uncovers unexpected cross-module coupling, or starts thrashing. Pass its findings, current diff/branch state, and failing output.
+
+- **Tiered Pi Token Pass routing (optional, when requested):** When the user asks to delegate to Pi or Token Pass and those profiles are configured, dispatch Paseo `pi` subagents in the same workspace via `create_agent` / `mcp_paseo_create_agent`. Select profiles from `list_profiles` / `mcp_paseo_list_profiles`.
+  - **Software engineering and multi-step debugging -> `Pi GLM 5.3`:** Default high-reasoning implementer for architecture, complex fixes, and logic-heavy debugging.
+  - **Long-context or multimodal analysis -> `Pi Kimi K3.1 Pro` (lighter fallback: `Pi Kimi K3`):** Use for 1M-context repository analysis, multi-file understanding, and multimodal inputs (screenshots, UI wireframes, charts, documents).
+  - **Fast coding specialist -> `Pi Amazon Ergo 1.0`:** Use for text-only file editing, multi-step debugging, and tool-use implementation loops.
+  - **High-volume, bounded tasks -> `Pi DeepSeek V4.1 Flash` (alternative: `Pi GLM 5.3 Flash`):** Use for low-latency agent loops, quick lookups, and routine bounded edits within the Token Pass budget.
 
 <!-- customisable: edit the Codex-only connector routes below per machine to match which integrations are available through Codex vs. your primary harness. -->
 

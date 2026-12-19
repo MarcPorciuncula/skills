@@ -1,0 +1,48 @@
+{
+  "daemon": {
+    "agentProfiles": [
+      {
+        "id": "agent_profile_pi_kimi_k31_pro_01",
+        "name": "Pi Kimi K3.1 Pro",
+        "provider": "pi",
+        "model": "vercel-ai-gateway/moonshotai/kimi-k3.1-pro",
+        "notes": "Use when delegating to Pi / Token Pass for long-horizon 1M-context repository analysis, multi-file understanding, and multimodal inputs (screenshots, UI wireframes, charts, documents)."
+      },
+      {
+        "id": "agent_profile_pi_kimi_k3_01",
+        "name": "Pi Kimi K3",
+        "provider": "pi",
+        "model": "vercel-ai-gateway/moonshotai/kimi-k3",
+        "notes": "Use when delegating to Pi / Token Pass as a lighter long-context alternative to Pi Kimi K3.1 Pro."
+      },
+      {
+        "id": "agent_profile_pi_glm_53_01",
+        "name": "Pi GLM 5.3",
+        "provider": "pi",
+        "model": "vercel-ai-gateway/zai/glm-5.3",
+        "notes": "Default high-reasoning implementer when delegating to Pi / Token Pass. Use for software engineering, architecture, multi-step debugging, and logic-heavy fixes."
+      },
+      {
+        "id": "agent_profile_pi_ergo_10_01",
+        "name": "Pi Amazon Ergo 1.0",
+        "provider": "pi",
+        "model": "vercel-ai-gateway/amazon/ergo-1.0",
+        "notes": "Fast coding specialist when delegating to Pi / Token Pass for text-only file editing, multi-step debugging, and tool-use implementation loops."
+      },
+      {
+        "id": "agent_profile_pi_deepseek_v41_flash_01",
+        "name": "Pi DeepSeek V4.1 Flash",
+        "provider": "pi",
+        "model": "vercel-ai-gateway/deepseek/deepseek-v4.1-flash",
+        "notes": "Fast, low-cost implementer when delegating to Pi / Token Pass for high-volume agent loops, quick lookups, and routine bounded edits within the Token Pass budget."
+      },
+      {
+        "id": "agent_profile_pi_glm_53_flash_01",
+        "name": "Pi GLM 5.3 Flash",
+        "provider": "pi",
+        "model": "vercel-ai-gateway/zai/glm-5.3-flash",
+        "notes": "Lightweight fast-tier alternative to Pi DeepSeek V4.1 Flash when delegating simple, bounded work to Pi / Token Pass."
+      }
+    ]
+  }
+}
