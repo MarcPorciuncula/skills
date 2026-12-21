@@ -137,7 +137,7 @@ for rendering rules, missing PR links, and keeping copies consistent.
 
 ### Titles
 
-Use a specific imperative verb and object (`Add X`, `Fix Y when Z`, `Move A out of B`, `Replace X with Y`). Name the affected behaviour or boundary rather than only an area or internal type. Follow repository conventions for ticket prefixes and stack numbering.
+Use a specific imperative verb and object (`Add X`, `Fix Y when Z`, `Move A out of B`, `Replace X with Y`). Name the affected behaviour or boundary rather than only an area or internal type. Follow repository conventions for ticket prefixes and stack numbering. Wrap any word starting with `@` in backticks so GitHub does not turn it into an `@mention` and notify stray users.
 
 ### Opening
 
