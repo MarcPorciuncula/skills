@@ -17,7 +17,7 @@
         "model": "gemini-4-neon",
         "modeId": "full-access",
         "thinkingOptionId": "medium",
-        "notes": "Use for conversation, discovery, and coordination. When delegating to Gemini, use as the Sol-equivalent workhorse for code/PR reviews, complex, ambiguous, or cross-cutting implementation, and Helium escalations."
+        "notes": "Use for conversation, discovery, and coordination. Default Gemini profile for dedicated human-facing writing, substantial PR bodies, and agent guidance writing when available. When delegating to Gemini for engineering work, use as the Sol-equivalent workhorse for code/PR reviews, complex, ambiguous, or cross-cutting implementation, and Helium escalations."
       },
       {
         "id": "agent_profile_helium_high_01",
@@ -26,7 +26,7 @@
         "model": "gemini-helium",
         "modeId": "full-access",
         "thinkingOptionId": "high",
-        "notes": "Default bounded-implementation workhorse when delegating to Gemini instead of Codex. Use for bounded, already-investigated implementation, mechanical refactors, targeted tests, single-module changes, and UI/visual tweaks. Escalate to Gemini 4 Neon after failing verification twice on the same root cause or encountering unexpected cross-module coupling."
+        "notes": "Default bounded-implementation workhorse when delegating to Gemini instead of Codex, and suitable for bounded or routine writing tasks and PR bodies when Neon is unnecessary. Use for bounded, already-investigated implementation, mechanical refactors, targeted tests, single-module changes, and UI/visual tweaks. Escalate to Gemini 4 Neon after failing verification twice on the same root cause or encountering unexpected cross-module coupling."
       },
       {
         "id": "agent_profile_helium_medium_01",
