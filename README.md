@@ -28,7 +28,6 @@ Personal collection of reusable agent skills and user-level guidance for portabl
 | **update-branch** | Rebase a branch or stack of PR branches |
 | **visual-iteration** | Stage UI changes rapidly before production implementation |
 | **writing-agent-guidance** | Write, revise, or review persistent agent guidance and skills |
-| **writing-persistent-content** | Write durable internal or external content for its eventual audience |
 | **writing-pr-bodies** | Write or revise PR titles and bodies as standalone review briefs |
 | **writing-product-docs** | Write or revise reader-facing READMEs, guides, tutorials, landing pages, and release announcements |
 | **writing-specs** | Write, revise, or review specifications, design docs, and RFCs at spec altitude |

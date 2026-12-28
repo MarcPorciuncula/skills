@@ -18,9 +18,7 @@ Write technical product prose that builds an accurate mental model and earns rea
 
 This skill owns editorial register, epistemic pacing, and prose craft within its scope. Follow explicit user direction and any repository-specific editorial guide before this skill.
 
-When this skill applies, treat it as the primary editorial authority instead of `writing-persistent-content` and its STE-inspired language profile. Keep durable-prose fundamentals (cold-reader context independence, verified claims, consistent product names, and relative repository links) without importing STE's single-clause cadence or reference-level qualification density.
-
-If a document's primary job is exhaustive contract lookup (API reference, CLI flag catalog, configuration matrix, or schema comment), switch to `writing-persistent-content` (if available) or follow standard reference conventions.
+If a document's primary job is exhaustive contract lookup (API reference, CLI flag catalog, configuration matrix, or schema comment), follow standard reference conventions.
 
 ## Design the epistemic arc before drafting
 
