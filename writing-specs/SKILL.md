@@ -12,7 +12,7 @@ description: >
 
 # Writing Specifications and Design Documents
 
-If `writing-persistent-content` is available, load it and select its internal technical profile for prose register. This skill owns what belongs in a technical specification, how to define architectural and contract boundaries, and how to scope delivery slices so an engineer or agent can implement the design without guessing or re-litigating foundational choices.
+This skill owns what belongs in a technical specification, how to define architectural and contract boundaries, and how to scope delivery slices so an engineer or agent can implement the design without guessing or re-litigating foundational choices.
 
 Write a repository specification file only when the user asks to persist one or when an architectural contract needs a durable home in the codebase. Never commit single-use, file-by-file implementation task checklists (`plans/*.md`); use `dex` or Linear for task breakdown.
 

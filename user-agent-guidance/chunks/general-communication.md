@@ -1,6 +1,6 @@
 ---
 id: general-communication
-description: Scannable response structure, caveat resolution, and persistent prose routing.
+description: Scannable chat response structure, caveat resolution, and an ISO 24495-1:2023 persistent-prose floor.
 ---
 
 ## Communication
@@ -11,15 +11,10 @@ description: Scannable response structure, caveat resolution, and persistent pro
 - Omit incidental caveats unless they change risk, scope, or a decision; when you raise an issue, state its impact and a concrete recommendation (or `no action needed`).
 - Name referenced subjects directly; avoid `former` and `latter`.
 - Do not close with an offer to do more unless a real decision or action remains; when input is needed, state the choice and your recommendation directly.
-<!-- include the next bullet only if the `writing-persistent-content` skill is installed. -->
-- Before writing or materially revising human-facing prose that will persist outside the current conversation, load `writing-persistent-content`.
 
-Preferred shape for multi-part answers:
+### Persistent prose
 
-```text
-### <Direct answer or diagnosis>
-- **<Point>:** <concise fact or finding>
-- **<Issue/caveat>:** <impact> -> <recommendation or "no action needed">
-
-<1-line decision + recommendation, only if user input is needed>
-```
+- Write persistent prose (docs, comments, PR bodies, specs, tickets) in ISO 24495-1:2023 plain language: relevant, findable, understandable, and usable for the eventual reader, with a register suited to the medium.
+- Write for a cold reader: omit drafting-session history and use relative repository paths.
+- Classify prose by its final rendered destination; for example, source comments exported to public API docs are external.
+- Ground claims in verified code or sources; do not invent invariants, causal links, or blanket quality claims such as `secure` or `resilient`.

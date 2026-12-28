@@ -59,7 +59,7 @@ Use semantic roles in feature modules. Define theme values in `theme.css`.
 
 ### Keep the register literal and direct
 
-Apply this readability profile (derived from ASD-STE100 Simplified Technical English; see [references/ste-inspired-language.md](references/ste-inspired-language.md) when reviewing complex phrasing):
+Apply ISO 24495-1:2023 plain language and these agent-guidance specifics:
 
 - **Name the actual actor, operation, and consequence:** Write `The worker retries failed deliveries` or `Inline error codes bypass client mapping and appear as unknown errors`, not `Retry behaviour fell out of the worker` or `The adapter gained responsibility for errors`.
 - **Keep sentences short and atomic:** Give one instruction per sentence unless two actions form one indivisible step. Do not hard-wrap prose or bullets across source lines when the target file uses unwrapped lines.
